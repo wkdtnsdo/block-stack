@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#090d18">
+    <meta name="description" content="브라우저에서 바로 즐기는 반응형 블록 퍼즐 게임">
+    <title>블록 스택 — 테트리스</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="블록 스택 홈">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span>BLOCK<span class="brand-accent">STACK</span></span>
+        </a>
+        <span class="topbar-note"><span class="live-dot"></span> 클래식 모드</span>
+      </header>
+
+      <section class="game-layout" aria-label="블록 스택 게임">
+        <div class="game-column">
+          <div class="game-heading">
+            <div>
+              <p class="eyebrow">한 칸씩, 완벽하게</p>
+              <h1>블록 스택</h1>
+            </div>
+            <button class="icon-button" id="pause-button" type="button" aria-label="게임 일시 정지" title="일시 정지 (P)" disabled>
+              <span class="pause-icon" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <div class="board-frame">
+            <div class="board-glow" aria-hidden="true"></div>
+            <canvas id="game-board" width="300" height="600" tabindex="0" role="img" aria-label="테트리스 게임 보드, 10열 20행"></canvas>
+            <div class="game-overlay" id="game-overlay" aria-live="polite" aria-atomic="true">
+              <div class="overlay-card">
+                <span class="overlay-kicker" id="overlay-kicker">준비됐나요?</span>
+                <h2 id="overlay-title">게임 시작</h2>
+                <p id="overlay-message">블록을 쌓고, 가득 찬 줄을 없애보세요.</p>
+                <button class="primary-button" id="start-button" type="button">
+                  <span aria-hidden="true">▶</span>
+                  <span id="start-label">플레이</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <p class="board-caption"><span class="keycap">P</span> 일시 정지 <span class="caption-divider">·</span> <span class="keycap">ENTER</span> 새 게임</p>
+        </div>
+
+        <aside class="side-panel" aria-label="게임 정보와 조작">
+          <section class="next-card">
+            <div class="section-label"><span>다음 블록</span><span class="label-line"></span></div>
+            <canvas id="next-piece" width="112" height="96" role="img" aria-label="다음 블록 미리보기"></canvas>
+          </section>
+
+          <section class="score-card" aria-label="점수 정보">
+            <div class="score-main">
+              <span class="stat-label">점수</span>
+              <strong id="score-value" aria-live="polite">0</strong>
+            </div>
+            <div class="score-divider"></div>
+            <div class="stat-row">
+              <div><span class="stat-label">최고 점수</span><strong id="best-value">0</strong></div>
+              <div><span class="stat-label">레벨</span><strong id="level-value">01</strong></div>
+              <div><span class="stat-label">줄</span><strong id="lines-value">0</strong></div>
+            </div>
+          </section>
+
+          <section class="controls-card">
+            <div class="section-label"><span>조작 방법</span><span class="label-line"></span></div>
+            <ul class="key-list">
+              <li><span>이동</span><span><kbd>←</kbd><kbd>→</kbd></span></li>
+              <li><span>회전</span><span><kbd>↑</kbd></span></li>
+              <li><span>내리기</span><span><kbd>↓</kbd></span></li>
+              <li><span>바로 떨어뜨리기</span><kbd class="wide-key">SPACE</kbd></li>
+            </ul>
+          </section>
+
+          <section class="touch-controls" aria-label="터치 조작">
+            <div class="touch-row">
+              <button class="touch-button" type="button" data-action="rotate" aria-label="블록 회전"><span aria-hidden="true">↻</span></button>
+              <button class="touch-button" type="button" data-action="down" aria-label="블록 한 칸 내리기"><span aria-hidden="true">↓</span></button>
+              <button class="touch-button drop-button" type="button" data-action="drop" aria-label="블록 즉시 떨어뜨리기"><span aria-hidden="true">⇊</span></button>
+            </div>
+            <div class="touch-row">
+              <button class="touch-button" type="button" data-action="left" aria-label="블록 왼쪽 이동"><span aria-hidden="true">←</span></button>
+              <button class="touch-button" type="button" data-action="right" aria-label="블록 오른쪽 이동"><span aria-hidden="true">→</span></button>
+            </div>
+          </section>
+
+          <button class="restart-button" id="restart-button" type="button">
+            <span aria-hidden="true">↻</span> 새 게임
+          </button>
+          <p class="panel-footnote">모든 기록은 이 기기에 저장됩니다.</p>
+        </aside>
+      </section>
+
+      <footer class="page-footer">
+        <span>집중해서 쌓아보세요.</span>
+        <span class="footer-blocks" aria-hidden="true"><i></i><i></i><i></i></span>
+      </footer>
+    </main>
+  </body>
+</html>
